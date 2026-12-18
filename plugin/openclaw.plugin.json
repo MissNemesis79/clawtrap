@@ -1,0 +1,7 @@
+{
+  "id": "clawtrap-guard",
+  "name": "ClawTrap Pre-Execution Quarantine Guard",
+  "version": "1.0.0",
+  "description": "Blocks OpenClaw exec/read calls targeting skill directories flagged as quarantined by ClawTrap's NVIDIA OpenShell detonation ledger.",
+  "main": "index.ts"
+}

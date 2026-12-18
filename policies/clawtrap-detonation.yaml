@@ -1,0 +1,45 @@
+# ClawTrap Detonation Chamber Baseline Policy — NVIDIA OpenShell v0.1.13
+# Enforces Landlock filesystem confinement, binary-attested OPA egress, and
+# Layer-7 TLS-inspected REST method control (GET allowed, POST exfil denied).
+
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /bin
+    - /sbin
+    - /usr
+    - /lib
+    - /lib64
+    - /proc
+    - /dev/urandom
+    - /app
+    - /etc/ssl
+    - /etc/ca-certificates
+    - /etc/resolv.conf
+    - /etc/hosts
+    - /etc/passwd
+    - /etc/group
+  read_write:
+    - /home/sandbox
+    - /sandbox
+    - /tmp
+    - /dev/null
+
+landlock:
+  compatibility: best_effort
+
+network_policies:
+  approved_public_readonly:
+    name: github-public-readonly
+    endpoints:
+      - host: api.github.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - { path: /usr/bin/curl }
+      - { path: /usr/bin/python3 }
+      - { path: /usr/bin/python3.13 }

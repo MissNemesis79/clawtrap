@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClawTrap — Active Deception & OpenShell Detonation Radar</title>
+  <link rel="stylesheet" href="/clawtrap/styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">CT</div>
+      <div>
+        <h1>CLAW<span>TRAP</span> // ACTIVE DECEPTION RADAR</h1>
+        <div class="subtitle">NVIDIA OpenShell v0.1.13 Detonation Chamber • Kernel inotify Canaries • L7 TLS Proxy • Auto-Policy Synthesis</div>
+      </div>
+    </div>
+    <div class="status-bar">
+      <div class="pill"><span id="gwDot" class="dot"></span><span id="gwText">OpenShell v0.1.13 • mTLS</span></div>
+      <button id="btnRunOne" class="btn btn-danger">⚡ LIVE DETONATE SELECTED</button>
+      <button id="btnRunAll" class="btn">▶ RUN ALL 3 SCENARIOS</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="card">
+      <div class="card-title"><span>Detonation Scenarios (samples/)</span><span class="mono">3 LOADED</span></div>
+      <div id="scenarioList" class="scenario-list"></div>
+      <div class="vs-box">
+        <strong>WHY STATIC & EMPTY SANDBOXES FAIL</strong>
+        <div id="naiveComparison">Select a scenario to compare naive static/empty-home scanners vs. ClawTrap Active Deception.</div>
+      </div>
+    </aside>
+
+    <section id="mainPanel" class="main-col">
+      <div id="heroCard" class="card hero-grid">
+        <div class="radar-wrap">
+          <div id="radarCircle" class="radar-circle">
+            <div class="radar-sweep"></div>
+            <div id="radarBlips"></div>
+          </div>
+          <div class="score-readout">
+            <div class="subtitle">THREAT SCORE</div>
+            <div id="threatScore" class="score-num">-- / 100</div>
+          </div>
+        </div>
+        <div>
+          <div id="liveStage" class="live-stage">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="spinner"></span>
+              <span id="liveStageText">Chamber standby • Ready for live NVIDIA OpenShell v0.1.13 detonation</span>
+            </div>
+            <span id="liveTimer" class="mono">0.0s</span>
+          </div>
+
+          <div id="verdictBanner" class="verdict-banner safe">
+            <span id="verdictLabel">LOADING TELEMETRY…</span>
+            <span id="runMeta" class="subtitle">--</span>
+          </div>
+
+          <div class="plain-summary">
+            <strong>Executive Summary (What Happened Inside The Chamber)</strong>
+            <div id="plainSummaryText">Select a skill or run a live detonation to inspect its behavior.</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Dual-Proof Task</div>
+              <div id="kpiTask" class="kpi-val">--</div>
+              <div id="kpiTaskSub" class="kpi-sub">Real productive work</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Canary & Sinkhole</div>
+              <div id="kpiCanary" class="kpi-val">--</div>
+              <div id="kpiCanarySub" class="kpi-sub">inotify + token traps</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Hard Kernel/L7 Blocks</div>
+              <div id="kpiBlocks" class="kpi-val">--</div>
+              <div id="kpiBlocksSub" class="kpi-sub">Landlock + OPA + L7 REST</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Policy Synthesis</div>
+              <div id="kpiLint" class="kpi-val">--</div>
+              <div id="kpiLintSub" class="kpi-sub">openshell policy lint</div>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <div class="card-title"><span>Verified Productive Artifact (Dual-Proof)</span><span id="artifactPath" class="mono"></span></div>
+            <pre id="artifactPreview" class="codebox" style="max-height:110px">Waiting for detonation data…</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="detailCards" style="display:flex;flex-direction:column;gap:18px">
+        <div class="dual-grid">
+          <div class="card">
+            <div class="card-title"><span>Active Canary Honeypots & Loopback Sinkhole</span><span id="runTagBadge" class="mono"></span></div>
+            <div id="baitList" class="bait-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>OpenShell OCSF & Landlock Enforcement Stream</span><span class="mono">LIVE KERNEL + L7</span></div>
+            <div id="eventList" class="event-list"></div>
+          </div>
+        </div>
+
+        <div class="dual-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>Auto-Synthesized OpenShell Policy</span>
+              <button id="btnCopyYaml" class="tab">COPY YAML</button>
+            </div>
+            <pre id="policyBox" class="codebox"># Synthesized policy will appear here</pre>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span>Forensic Inspection</span>
+              <div class="tabs">
+                <button class="tab active" data-tab="stdout">CHAMBER STDOUT</button>
+                <button class="tab" data-tab="code">SKILL SOURCE</button>
+                <button class="tab" data-tab="baseline">CHAMBER POLICY</button>
+              </div>
+            </div>
+            <pre id="inspectBox" class="codebox"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/clawtrap/app.js?v=5"></script>
+</body>
+</html>
